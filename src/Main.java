@@ -1,76 +1,73 @@
 package com.apps.quantitymeasurement;
 
-public class QuantityMeasurementApp {
+import java.util.Objects;
 
-    // Inner class to represent Feet measurement
-    public static class Feet {
-        private final double value;
+public class Length {
 
-        public Feet(double value) {
-            this.value = value;
+    // Instance variables
+    private final double value;
+    private final LengthUnit unit;
+
+    // Enum for units with conversion factor to base unit (inches)
+    public enum LengthUnit {
+        FEET(12.0),
+        INCHES(1.0);
+
+        private final double conversionFactor;
+
+        LengthUnit(double conversionFactor) {
+            this.conversionFactor = conversionFactor;
         }
 
-        @Override
-        public boolean equals(Object obj) {
-            if (this == obj) return true;
-
-            if (obj == null || getClass() != obj.getClass()) return false;
-
-            Feet other = (Feet) obj;
-            return Double.compare(this.value, other.value) == 0;
-        }
-
-        @Override
-        public int hashCode() {
-            return Double.hashCode(value);
+        public double getConversionFactor() {
+            return conversionFactor;
         }
     }
 
-    // Inner class to represent Inches measurement
-    public static class Inches {
-        private final double value;
-
-        public Inches(double value) {
-            this.value = value;
+    // Constructor
+    public Length(double value, LengthUnit unit) {
+        if (unit == null) {
+            throw new IllegalArgumentException("Unit cannot be null");
         }
-
-        @Override
-        public boolean equals(Object obj) {
-            if (this == obj) return true;
-
-            if (obj == null || getClass() != obj.getClass()) return false;
-
-            Inches other = (Inches) obj;
-            return Double.compare(this.value, other.value) == 0;
-        }
-
-        @Override
-        public int hashCode() {
-            return Double.hashCode(value);
-        }
+        this.value = value;
+        this.unit = unit;
     }
 
-    // Static method to demonstrate Feet equality
-    public static void demonstrateFeetEquality() {
-        Feet f1 = new Feet(1.0);
-        Feet f2 = new Feet(1.0);
-
-        System.out.println("Input: 1.0 ft and 1.0 ft");
-        System.out.println("Output: Equal (" + f1.equals(f2) + ")");
+    // Convert to base unit (inches)
+    private double convertToBaseUnit() {
+        return this.value * this.unit.getConversionFactor();
     }
 
-    // Static method to demonstrate Inches equality
-    public static void demonstrateInchesEquality() {
-        Inches i1 = new Inches(1.0);
-        Inches i2 = new Inches(1.0);
-
-        System.out.println("Input: 1.0 inch and 1.0 inch");
-        System.out.println("Output: Equal (" + i1.equals(i2) + ")");
+    // Compare two Length objects
+    public boolean compare(Length other) {
+        if (other == null) return false;
+        return Double.compare(this.convertToBaseUnit(), other.convertToBaseUnit()) == 0;
     }
 
-    // Main method
+    // Override equals
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) return true;
+
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        Length other = (Length) obj;
+
+        return this.compare(other);
+    }
+
+    // Override hashCode
+    @Override
+    public int hashCode() {
+        return Objects.hash(convertToBaseUnit());
+    }
+
+    // Main method for demo
     public static void main(String[] args) {
-        demonstrateFeetEquality();
-        demonstrateInchesEquality();
+        Length length1 = new Length(1.0, LengthUnit.FEET);
+        Length length2 = new Length(12.0, LengthUnit.INCHES);
+
+        System.out.println("Are lengths equal? " + length1.equals(length2)); // true
     }
 }
