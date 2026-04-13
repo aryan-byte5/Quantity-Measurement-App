@@ -1,42 +1,66 @@
+package com.apps.quantitymeasurement;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.apps.quantitymeasurement.QuantityMeasurementApp.Feet;
+import com.apps.quantitymeasurement.QuantityMeasurementApp.Inches;
+
 public class QuantityMeasurementAppTest {
 
-    @Test
-    void testEquality_SameValue() {
-        QuantityMeasurementApp.Feet f1 = new QuantityMeasurementApp.Feet(1.0);
-        QuantityMeasurementApp.Feet f2 = new QuantityMeasurementApp.Feet(1.0);
+    // ---------- FEET TESTS ----------
 
-        assertTrue(f1.equals(f2), "1.0 ft should be equal to 1.0 ft");
+    @Test
+    public void testFeetEquality_SameValue() {
+        assertTrue(new Feet(1.0).equals(new Feet(1.0)));
     }
 
     @Test
-    void testEquality_DifferentValue() {
-        QuantityMeasurementApp.Feet f1 = new QuantityMeasurementApp.Feet(1.0);
-        QuantityMeasurementApp.Feet f2 = new QuantityMeasurementApp.Feet(2.0);
-
-        assertFalse(f1.equals(f2), "1.0 ft should not be equal to 2.0 ft");
+    public void testFeetEquality_DifferentValue() {
+        assertFalse(new Feet(1.0).equals(new Feet(2.0)));
     }
 
     @Test
-    void testEquality_NullComparison() {
-        QuantityMeasurementApp.Feet f1 = new QuantityMeasurementApp.Feet(1.0);
-
-        assertFalse(f1.equals(null), "Value should not be equal to null");
+    public void testFeetEquality_NullComparison() {
+        assertFalse(new Feet(1.0).equals(null));
     }
 
     @Test
-    void testEquality_NonNumericInput() {
-        QuantityMeasurementApp.Feet f1 = new QuantityMeasurementApp.Feet(1.0);
-
-        assertFalse(f1.equals("string"), "Value should not be equal to a non-numeric type");
+    public void testFeetEquality_DifferentClass() {
+        assertFalse(new Feet(1.0).equals(new Inches(1.0)));
     }
 
     @Test
-    void testEquality_SameReference() {
-        QuantityMeasurementApp.Feet f1 = new QuantityMeasurementApp.Feet(1.0);
+    public void testFeetEquality_SameReference() {
+        Feet f = new Feet(1.0);
+        assertTrue(f.equals(f));
+    }
 
-        assertTrue(f1.equals(f1), "Same object reference should be equal");
+    // ---------- INCHES TESTS ----------
+
+    @Test
+    public void testInchesEquality_SameValue() {
+        assertTrue(new Inches(1.0).equals(new Inches(1.0)));
+    }
+
+    @Test
+    public void testInchesEquality_DifferentValue() {
+        assertFalse(new Inches(1.0).equals(new Inches(2.0)));
+    }
+
+    @Test
+    public void testInchesEquality_NullComparison() {
+        assertFalse(new Inches(1.0).equals(null));
+    }
+
+    @Test
+    public void testInchesEquality_DifferentClass() {
+        assertFalse(new Inches(1.0).equals(new Feet(1.0)));
+    }
+
+    @Test
+    public void testInchesEquality_SameReference() {
+        Inches i = new Inches(1.0);
+        assertTrue(i.equals(i));
     }
 }
